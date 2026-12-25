@@ -12,6 +12,11 @@
     "quota"
   ],
   "license": "MIT",
+  "author": "Alex Bradaric",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bradaric/opencode-openai-credits-fallback.git"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js"
