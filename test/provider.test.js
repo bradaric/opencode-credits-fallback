@@ -53,15 +53,35 @@ test("the ChatGPT login and the API key each go only to their own endpoint", { s
   }
 });
 
-test("refuses to fall back when openai-api points at the Codex endpoint", async () => {
+for (const hostname of ["chatgpt.com", "CHATGPT.COM", "chatgpt.com."]) {
+  test(`refuses to fall back to ${hostname}`, { skip: !offline && "needs npm run test:offline" }, async () => {
+    const mock = await startMock();
+    mock.reset({ sub: "weekly" });
+    const oc = await startOpenCode({
+      mock,
+      files: { "plugins/probe.js": PROBE },
+      edit: (config) => { config.providers["openai-api"].settings.baseURL = `https://${hostname}/backend-api/codex`; },
+    });
+    try {
+      const { id } = await oc.create({ model: { providerID: "openai", id: "gpt-6.3-astra", variant: "high" } });
+      await oc.prompt(id);
+      assert.equal(await oc.model(id), "openai/gpt-6.3-astra#high");
+    } finally {
+      await oc.stop();
+      mock.close();
+    }
+  });
+}
+
+test("allows fallback when chatgpt.com appears only in the URL path", async () => {
   const mock = await startMock();
   mock.reset({ sub: "weekly" });
   const oc = await startOpenCode({ mock, edit: (config) => { config.providers["openai-api"].settings.baseURL = `${mock.url}/api/chatgpt.com/backend-api/codex`; } });
   try {
     const { id } = await oc.create({ model: { providerID: "openai", id: "gpt-6.3-astra", variant: "high" } });
     await oc.prompt(id);
-    assert.equal(mock.calls("api").length, 0);
-    assert.equal(await oc.model(id), "openai/gpt-6.3-astra#high");
+    assert.equal(mock.calls("api").length, 1);
+    assert.equal(await oc.model(id), "openai-api/gpt-6.3-astra#high");
   } finally {
     await oc.stop();
     mock.close();

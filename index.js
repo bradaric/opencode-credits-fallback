@@ -74,7 +74,9 @@ const setup = async (ctx) => {
       return;
     }
     // A provider that inherits from "openai" would send the API key to the Codex endpoint.
-    if (String(target.settings?.baseURL).includes("chatgpt.com")) {
+    const baseURL = String(target.settings?.baseURL);
+    const hostname = URL.canParse(baseURL) ? new URL(baseURL).hostname : "";
+    if (hostname === "chatgpt.com" || hostname === "chatgpt.com.") {
       log(`${CREDITS} points at the Codex endpoint; set settings.baseURL to https://api.openai.com/v1`);
       return;
     }
