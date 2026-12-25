@@ -1,7 +1,6 @@
 {
   "name": "opencode-openai-credits-fallback",
   "version": "0.1.0",
-  "private": true,
   "description": "OpenCode plugin that falls back from a ChatGPT subscription to OpenAI API credits only when the weekly quota is exhausted, and returns after the reset.",
   "keywords": [
     "opencode",
