@@ -1,10 +1,10 @@
-# opencode-openai-credits-fallback
+# opencode-credits-fallback
 
 An [OpenCode](https://opencode.ai) plugin that keeps you working when your ChatGPT subscription's **weekly quota** runs out. It moves the session to OpenAI API credits, using the same model and reasoning effort, and moves it back after the quota resets.
 
 Eligible ChatGPT Pro and Business plans include [monthly API credits](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions). OpenCode does not switch to them by itself.
 
-> **Status: early.** The fallback is covered by offline tests that replay the format of a real weekly-limit error. A real weekly limit has **not yet been observed with the plugin active**. This is an independent project, not affiliated with OpenAI or OpenCode.
+> **Status: early.** The fallback is covered by offline tests that replay the format of a real weekly-limit error. A real weekly limit has **not yet been observed with the plugin active**. This is an independent project. It is not built by, affiliated with or endorsed by OpenAI or the OpenCode team.
 
 ## What it does
 
@@ -27,7 +27,7 @@ Eligible ChatGPT Pro and Business plans include [monthly API credits](https://he
 1. Add the plugin:
 
    ```sh
-   opencode plugin add opencode-openai-credits-fallback
+   opencode plugin add opencode-credits-fallback
    ```
 
 2. Copy the `openai-api` provider from [`examples/opencode.json`](examples/opencode.json) into `providers` in `~/.config/opencode/opencode.json`. If your config has an `enabled_providers` list, add `"openai-api"` to it.
@@ -84,12 +84,12 @@ grep credits-fallback ~/.local/share/opencode/log/opencode.log
 | `openai-api` models are missing | Run `opencode reload`, then check `enabled_providers` and the stored key. |
 | No switch at 0% quota | You may still have ChatGPT credits. |
 | "credit balance is exhausted" | Your API credits are used up. Wait for the weekly reset or the next monthly grant. |
-| Plugin not active | Run `opencode api get /api/plugin` and look for `openai-credits-fallback`. |
+| Plugin not active | Run `opencode api get /api/plugin` and look for `opencode-credits-fallback`. |
 
 ## Remove
 
 ```sh
-opencode plugin remove opencode-openai-credits-fallback
+opencode plugin remove opencode-credits-fallback
 opencode auth logout openai-api
 ```
 

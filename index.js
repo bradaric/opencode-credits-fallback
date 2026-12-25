@@ -97,4 +97,4 @@ const setup = async (ctx) => {
   await ctx.session.hook("context", (event) => returnAfterReset(event.sessionID), { providerID: CREDITS });
 };
 
-export default { id: "openai-credits-fallback", setup };
+export default { id: "opencode-credits-fallback", setup };
