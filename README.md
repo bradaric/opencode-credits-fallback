@@ -58,9 +58,9 @@ The promotional credits [do not cover Codex usage through API keys](https://help
 ## Spending
 
 - **There is no spending cap in the plugin.** It can use your whole API balance.
-- Promotional credits are used first, then **any credits you have bought**. To stop when the promotional credits run out, keep the purchased balance at zero and API auto-recharge off.
+- **Before fallback:** Codex can use available ChatGPT credits after the weekly allowance runs out. The plugin does not switch while those credits cover usage. If ChatGPT's automatic reload is on, it can keep buying more and the fallback may never start.
+- **After fallback:** Within the linked API organization, OpenAI uses promotional API credits before purchased API credits. With prepaid billing, no purchased API credits, and API auto-recharge off, requests should start failing when the promotional balance runs out. [The cutoff can be delayed and leave a negative balance](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing).
 - Moving a long session sends its full history uncached, so the first request can cost much more than later ones. Input above 272,000 tokens is billed at higher rates.
-- ChatGPT credits are separate. If you have some, Codex can use them after the weekly limit, before OpenAI reports it as reached. If ChatGPT's automatic reload is on, it can keep buying more and the fallback may never start.
 - Fallback requests send the session's history to the OpenAI API under your API organization, whose data settings then apply.
 
 ## Limitations
